@@ -149,6 +149,49 @@ canvas.fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 /* PIN: titik-titik tanpa kolom "password", agar tidak dianggap login oleh pengelola sandi Google */
 .pin{-webkit-text-security:disc;text-security:disc;letter-spacing:4px}
 /* PC / tablet: tampil seperti HP di tengah layar */
+/* v2.16: tema anak & peliharaan */
+html[data-kid="hutan"]{--pri:#4E8F4A;--soft:#E3F1DD;--bg1:#EAF5E3;--bg2:#F4F8E4;--bal1:#4E8F4A;--bal2:#8BC273}
+html[data-theme="dark"][data-kid="hutan"]{--pri:#7CC07A;--soft:#2F4A2C;--bg1:#1A2A1B;--bg2:#1E2E1D;--bal1:#4E8F4A;--bal2:#8BC273}
+html[data-kid="hutan"] body::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ctext x='14' y='38' font-size='22'%3E%F0%9F%8C%BF%3C/text%3E%3Ctext x='72' y='98' font-size='22'%3E%F0%9F%8D%83%3C/text%3E%3C/svg%3E")}
+html[data-kid="laut"]{--pri:#2F7FA8;--soft:#DDEFF8;--bg1:#E0F2FB;--bg2:#E6EEFF;--bal1:#2F7FA8;--bal2:#5BB2D6}
+html[data-theme="dark"][data-kid="laut"]{--pri:#6DB8DF;--soft:#22405A;--bg1:#111E29;--bg2:#14202F;--bal1:#2F7FA8;--bal2:#5BB2D6}
+html[data-kid="laut"] body::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ctext x='14' y='38' font-size='22'%3E%F0%9F%90%A0%3C/text%3E%3Ctext x='72' y='98' font-size='22'%3E%F0%9F%AB%A7%3C/text%3E%3C/svg%3E")}
+html[data-kid="permen"]{--pri:#C9497F;--soft:#FBE3EE;--bg1:#FFEAF3;--bg2:#F4E9FF;--bal1:#C9497F;--bal2:#EE8DB5}
+html[data-theme="dark"][data-kid="permen"]{--pri:#F08DB6;--soft:#4A2A3B;--bg1:#2A1620;--bg2:#25182B;--bal1:#C9497F;--bal2:#EE8DB5}
+html[data-kid="permen"] body::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ctext x='14' y='38' font-size='22'%3E%F0%9F%8D%AC%3C/text%3E%3Ctext x='72' y='98' font-size='22'%3E%F0%9F%8D%AD%3C/text%3E%3C/svg%3E")}
+html[data-kid="angkasa"]{--pri:#5E50C8;--soft:#E7E4FB;--bg1:#E7E3FF;--bg2:#DDE8FF;--bal1:#4B3FA3;--bal2:#7F6FE0}
+html[data-theme="dark"][data-kid="angkasa"]{--pri:#9C8FF0;--soft:#2E2A55;--bg1:#14122A;--bg2:#101A30;--bal1:#4B3FA3;--bal2:#7F6FE0}
+html[data-kid="angkasa"] body::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ctext x='14' y='38' font-size='22'%3E%E2%AD%90%3C/text%3E%3Ctext x='72' y='98' font-size='22'%3E%F0%9F%AA%90%3C/text%3E%3C/svg%3E")}
+html[data-kid] body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.13;background-repeat:repeat}
+html[data-theme="dark"][data-kid] body::before{opacity:.09}
+html[data-theme="dark"][data-kid] .btn-primary,html[data-theme="dark"][data-kid] .tab.active,html[data-theme="dark"][data-kid] .nav-item.active{background-color:var(--pri)}
+html[data-kid] .nav-item.active{color:var(--pri)}
+#child-header{position:sticky;top:0;z-index:30;margin:-16px -16px 6px;padding:16px 16px 2px;background:var(--bg1);box-shadow:0 6px 10px -8px rgba(0,0,0,.25)}
+.petbox{position:relative;width:60px;height:60px;flex-shrink:0;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;border-radius:20px;background:var(--soft);box-shadow:inset 0 -4px 0 rgba(0,0,0,.05)}
+.petbox .pe{display:inline-block;line-height:1;transform-origin:50% 100%;margin-bottom:5px;position:relative}
+.anim .pe{animation:bob 2.4s ease-in-out infinite}.anim .pe.egg{animation:shake 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-4px) scale(1.03,.97)}}
+@keyframes shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-9deg)}80%{transform:rotate(8deg)}85%{transform:rotate(-6deg)}90%{transform:rotate(4deg)}}
+.pe .acc{position:absolute;left:50%;top:-.38em;transform:translateX(-50%);font-size:.45em}
+.petbox .md{position:absolute;right:-6px;top:-6px;font-size:18px;background:var(--card);border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.petbox .lv{position:absolute;left:6px;right:6px;bottom:3px;height:4px;border-radius:3px;background:rgba(0,0,0,.08);overflow:hidden}.petbox .lv i{display:block;height:100%;background:var(--pri)}
+.petbox.none{flex-direction:column;align-items:center;justify-content:center;font-size:32px}.petbox.none small{font-size:9px;font-weight:900;color:var(--pri);margin-top:-2px}
+.petbox .hat{z-index:2}
+.pet-big{font-size:110px;line-height:1.1;display:inline-block;position:relative;transform-origin:50% 100%}
+.anim .pet-big,.pet-big.anim{animation:bob 2.2s ease-in-out infinite}
+.pet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.pet-opt{border:3px solid transparent;background:var(--chip);border-radius:20px;padding:10px 4px;text-align:center;cursor:pointer;font:800 13px inherit;font-family:inherit;color:var(--text)}
+.pet-opt div{font-size:44px;line-height:1.15}.pet-opt.selected{border-color:var(--pri);background:var(--soft)}
+.hatch{position:relative;height:140px;display:flex;align-items:center;justify-content:center}
+.hatch .eg{position:absolute;font-size:96px;animation:crack 1.5s ease-in forwards}
+.hatch .nw{position:absolute;font-size:110px;opacity:0;animation:popin .6s 1.4s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes crack{0%{transform:rotate(0)}15%{transform:rotate(-12deg)}30%{transform:rotate(12deg)}45%{transform:rotate(-14deg)}60%{transform:rotate(14deg)}80%{transform:scale(1.15);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@keyframes popin{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.stg{display:flex;justify-content:space-between;margin:10px 0 4px}.stg span{font-size:11px;font-weight:800;color:var(--tl);text-align:center;flex:1}.stg span.on{color:var(--pri)}.stg span b{display:block;font-size:22px}
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.th-opt{border:3px solid transparent;border-radius:18px;padding:10px 4px;text-align:center;cursor:pointer;font:800 12px inherit;font-family:inherit;color:#3E4A4F;min-height:84px}
+.th-opt div{font-size:30px}.th-opt.selected{border-color:var(--text)}.th-opt.lock{filter:grayscale(.85);opacity:.6;cursor:default}
+.th-opt small{display:block;font-weight:700;font-size:10px;opacity:.8}
 /* v2.15: efek, kelinci, saldo, surat, ulang tahun */
 textarea{width:100%;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-family:inherit;font-size:16px;font-weight:600;color:var(--text);margin:6px 0;outline:none;resize:vertical}
 textarea:focus{border-color:var(--pri)}
@@ -266,7 +309,7 @@ html[data-theme="dark"] .btn-primary,html[data-theme="dark"] .tab.active,html[da
 
 <div id="screen-landing" class="screen">
   <button class="ib sf theme-fab" data-action="toggle-theme" title="Ganti tema">🌙</button>
-  <div class="hero"><img class="hero-icon" src="favicon.svg" alt="" width="110" height="110" style="border-radius:28px;box-shadow:0 8px 20px rgba(61,124,107,.25)"><h1>Petualangan Malika dan Keandra</h1><p class="sub" id="land-fam"></p><p class="sub" style="font-size:11px;opacity:.7">v2.15</p></div>
+  <div class="hero"><img class="hero-icon" src="favicon.svg" alt="" width="110" height="110" style="border-radius:28px;box-shadow:0 8px 20px rgba(61,124,107,.25)"><h1>Petualangan Malika dan Keandra</h1><p class="sub" id="land-fam"></p><p class="sub" style="font-size:11px;opacity:.7">v2.16</p></div>
   <h2 style="text-align:center;margin:8px 0 16px">Kamu siapa hari ini?</h2>
   <button class="btn btn-primary" style="padding:24px" data-action="land-parent">👨‍👩‍👧 Aku Orang Tua</button>
   <button class="btn btn-secondary" style="padding:24px" data-action="land-child">🧒 Aku Anak</button>
@@ -616,8 +659,8 @@ function resumeOrLanding(){
   else if(x.role==='child'&&x.childId){state.role='child';state.childId=x.childId;markSeen(x.childId);showScreen('screen-child');renderChild();setTimeout(showChildNews,1500);setTimeout(remInit,1600);}
   else goLanding();
 }
-function goLanding(){popQ=[];toggleBalloons(false);state.role=null;state.childId=null;closeModal();saveSession();$('#land-fam').textContent=state.family?.name||'';applyTheme();showScreen('screen-landing');}
-function enterParent(){toggleBalloons(false);state.role='parent';state.parentTab='approval';lastAct=Date.now();showScreen('screen-parent');renderParent();saveSession();}
+function goLanding(){popQ=[];toggleBalloons(false);applyKidTheme(null);state.role=null;state.childId=null;closeModal();saveSession();$('#land-fam').textContent=state.family?.name||'';applyTheme();showScreen('screen-landing');}
+function enterParent(){toggleBalloons(false);applyKidTheme(null);state.role='parent';state.parentTab='approval';lastAct=Date.now();showScreen('screen-parent');renderParent();saveSession();}
 /* ===== v2.14: CATAT KAPAN ANAK MEMBUKA APP ===== */
 // disimpan di dokumen HP ini sendiri: devices/{uid}.lastSeen.{childId}. Paling sering tiap 10 menit per anak.
 const SEEN_MS=10*60*1000;
@@ -727,8 +770,8 @@ function renderChild(){
   const c=child(state.childId);
   if(!c){$('#child-header').innerHTML='';$('#child-body').innerHTML=state.children.length?`<div class="empty"><p>Profil anak tidak ditemukan.</p><button class="btn btn-ghost" data-action="go-landing">Kembali</button></div>`:`<div class="empty"><div class="spinner" style="font-size:40px">🐶</div><p>Memuat...</p></div>`;return;}
   const st=childStats(c.id);checkNewBadges(c,st);
-  const bd=isBday(c);toggleBalloons(bd&&animOn());
-  $('#child-header').innerHTML=(bd?`<div class="bday-bar">🎂 Selamat ulang tahun, ${esc(c.name)}! Hari ini semua poin tugas DOBEL ×2 🎉</div>`:'')+`<div class="hdr"><div class="hdr-av">${c.avatar||'🐶'}${bd?'<span class="hat">🎉</span>':''}</div><div class="hdr-info">Hai, ${esc(c.name)}! 🎉<div class="sub">${DN[todayKey()]}, ${new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long'})}${st.streak?` <span class="streak">🔥 ${st.streak} hari</span>`:''}</div></div><div style="text-align:right;font-size:24px;font-weight:900;color:var(--pri)">⭐ <span id="bal-num">${nf(balNow(c))}</span></div>${themeBtn()}<button class="ib sf" data-action="go-landing" title="Ganti pengguna">🏠</button></div>`;
+  const bd=isBday(c);toggleBalloons(bd&&animOn());applyKidTheme(c);
+  $('#child-header').innerHTML=(bd?`<div class="bday-bar">🎂 Selamat ulang tahun, ${esc(c.name)}! Hari ini semua poin tugas DOBEL ×2 🎉</div>`:'')+`<div class="hdr">${petHead(c,bd)}<div class="hdr-info">Hai, ${esc(c.name)}! 🎉<div class="sub">${DN[todayKey()]}, ${new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long'})}${st.streak?` <span class="streak">🔥 ${st.streak} hari</span>`:''}</div></div><div style="text-align:right;font-size:24px;font-weight:900;color:var(--pri)">⭐ <span id="bal-num">${nf(balNow(c))}</span></div>${themeBtn()}<button class="ib sf" data-action="go-landing" title="Ganti pengguna">🏠</button></div>`;
   $$('#child-nav .nav-item').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.childTab));
   const B=$('#child-body'),t=state.childTab;
   if(t==='today')childToday(c,B);
@@ -742,6 +785,7 @@ function renderChild(){
   else if(t==='rewards')childRewards(c,B);
   else childPoints(c,B);
   checkLetters(c);bunnyWake();
+  if(newsCid===c.id){petCheck(c);themeUnlockCheck(c);}
 }
 // kartu satu tugas (dipakai di tab Tugas dan di Hari Ini)
 function taskCard(c,t,d,withTime){
@@ -1028,6 +1072,96 @@ function toggleBalloons(on){
   document.body.appendChild(b);
 }
 
+/* ===== v2.16: PELIHARAAN VIRTUAL & TEMA ANAK =====
+   pilihan disimpan di dokumen HP: devices/{uid}.kid.{childId} = {petType,petName,petAt,theme,themeAt}
+   + salinan lokal (pmkKid_<id>). Bila ada beberapa HP, yang terbaru dipakai. Level dihitung dari tugas disetujui. */
+const PETS=[['cat','🐱','Kucing'],['dog','🐶','Anjing'],['panda','🐼','Panda'],['dino','🦖','Dino'],['peng','🐧','Penguin'],['fox','🦊','Rubah']];
+const PSTG=[{n:'Telur',min:0,sc:.78},{n:'Bayi',min:3,sc:.6},{n:'Kecil',min:20,sc:.76},{n:'Remaja',min:60,sc:.88,acc:'🎀'},{n:'Dewasa',min:150,sc:1,acc:'👑'}];
+const THEMES=[['mint','🌱','Mint',0,'#E6F2EE'],['hutan','🌳','Hutan',2,'#E3F1DD'],['laut','🌊','Laut',4,'#DDEFF8'],['permen','🍭','Permen',6,'#FBE3EE'],['angkasa','🚀','Luar Angkasa',9,'#E7E4FB']];
+const kidLocal=cid=>{try{return JSON.parse(localStorage.getItem('pmkKid_'+cid)||'{}');}catch{return {};}};
+function kidPref(cid){
+  const all=[...state.devices.map(d=>d.kid?.[cid]).filter(Boolean),kidLocal(cid)];
+  const pick=k=>all.filter(x=>x[k+'At']).sort((a,b)=>b[k+'At']-a[k+'At'])[0];
+  const p=pick('pet'),t=pick('theme');
+  return {petType:p?.petType||null,petName:p?.petName||'',theme:t?.theme||'mint'};
+}
+async function saveKid(cid,data){
+  const loc=Object.assign(kidLocal(cid),data);try{localStorage.setItem('pmkKid_'+cid,JSON.stringify(loc));}catch{}
+  rerender();
+  try{await setDoc(doc(db,'families',state.familyId,'devices',state.uid),{kid:{[cid]:data}},{merge:true});}catch(e){console.warn('kid',e);}
+}
+const petStage=c=>{const n=childStats(c.id).tasks;let i=0;PSTG.forEach((g,k)=>{if(n>=g.min)i=k;});return {i,n,next:PSTG[i+1]||null};};
+const petEmoji=t=>(PETS.find(p=>p[0]===t)||PETS[0])[1];
+// tampilan peliharaan pada tahap tertentu; size = ukuran huruf dasar (px)
+function petGlyph(type,i,size){const g=PSTG[i];return i===0?`<span class="pe egg" style="font-size:${size*g.sc}px">🥚</span>`:`<span class="pe" style="font-size:${size*g.sc}px">${petEmoji(type)}${g.acc?`<span class="acc">${g.acc}</span>`:''}</span>`;}
+function petMood(c){
+  const d=todayStr(),xs=state.completions.filter(x=>x.childId===c.id&&x.status!=='rejected');
+  if(xs.some(x=>x.date===d))return ['😊','Senang sekali! Kamu sudah mengerjakan tugas hari ini.'];
+  const last=xs.map(x=>x.date).sort().pop();
+  if(last&&last<addDays(d,-1))return ['🥺','Kangen kamu… ayo kerjakan tugas, aku ingin tumbuh!'];
+  return ['😴','Masih mengantuk… kerjakan tugas pertamamu hari ini ya!'];
+}
+function petHead(c,bd){
+  const k=kidPref(c.id),hat=bd?'<span class="hat">🎉</span>':'';
+  if(!k.petType)return `<div class="petbox none ${animOn()?'anim':''}" data-action="pet-open" title="Pilih peliharaan"><span class="pe">${c.avatar||'🐶'}</span><small>🐾 Pelihara</small>${hat}</div>`;
+  const st=petStage(c),pct=st.next?Math.round((st.n-PSTG[st.i].min)/(st.next.min-PSTG[st.i].min)*100):100;
+  return `<div class="petbox ${animOn()?'anim':''}" data-action="pet-open" title="${esc(k.petName||'Peliharaanku')}">${petGlyph(k.petType,st.i,58)}<span class="md">${petMood(c)[0]}</span><div class="lv"><i style="width:${pct}%"></i></div>${hat}</div>`;
+}
+function petPick(c,change){
+  const k=kidPref(c.id),sel=k.petType||PETS[0][0];
+  openModal(`<div style="text-align:center"><div style="font-size:44px">🥚</div><h3>${change?'Ganti hewan peliharaan':'Pilih hewan peliharaanmu!'}</h3>
+  <p class="sub">${change?'Levelnya tetap, karena level dihitung dari tugas yang kamu selesaikan.':'Ia mulai dari telur, lalu tumbuh setiap kamu menyelesaikan tugas.'}</p></div>
+  <form id="form-pet" autocomplete="off"><div class="pet-grid">${PETS.map(p=>`<button type="button" class="pet-opt ${p[0]===sel?'selected':''}" data-pick="pet" data-v="${p[0]}"><div>${p[1]}</div>${p[2]}</button>`).join('')}</div><input type="hidden" name="pet" value="${sel}">
+  <label>Beri nama</label><input name="name" maxlength="14" required value="${esc(k.petName||'')}" placeholder="Misalnya: Pipo">
+  <button type="submit" class="btn btn-primary" style="margin-top:12px">${change?'Simpan':'Pelihara! 🥚'}</button><button type="button" class="btn btn-ghost" data-action="close-modal">${change?'Batal':'Nanti saja'}</button></form>`,{center:true});
+}
+function petCard(c){
+  const k=kidPref(c.id);if(!k.petType){petPick(c);return;}
+  const st=petStage(c),[mi,mt]=petMood(c),nx=st.next;
+  openModal(`<div style="text-align:center"><div class="pet-big ${animOn()?'anim':''}">${petGlyph(k.petType,st.i,110)}</div>
+  <h3 style="margin-top:4px">${esc(k.petName||'Peliharaanku')} <span class="x2" style="background:var(--soft);color:var(--pri)">${PSTG[st.i].n}</span></h3>
+  <div class="cheer" style="margin-top:6px">${mi} ${mt}</div></div>
+  <div class="stg">${PSTG.map((g,i)=>`<span class="${i<=st.i?'on':''}"><b>${i===0?'🥚':i<=st.i?petEmoji(k.petType):'❔'}</b>${g.n}</span>`).join('')}</div>
+  ${nx?`<div class="prog" style="margin:8px 0 4px"><i style="width:${Math.round((st.n-PSTG[st.i].min)/(nx.min-PSTG[st.i].min)*100)}%"></i></div><p class="sub" style="text-align:center;font-weight:700">${st.n}/${nx.min} tugas disetujui • ${nx.min-st.n} lagi menuju <b>${nx.n}</b>${nx.acc?' '+nx.acc:''}</p>`
+    :`<p class="sub" style="text-align:center;font-weight:800">👑 Level tertinggi! ${st.n} tugas disetujui. Hebat!</p>`}
+  <button class="btn btn-primary" style="margin-top:10px" data-action="pet-pat">🤗 Elus ${esc(k.petName||'')}</button>
+  <button class="btn btn-ghost" data-action="pet-change">✏️ Ganti nama / hewan</button>`,{center:true});
+}
+function petLevelPop(c,i){
+  const k=kidPref(c.id),nm=esc(k.petName||'Peliharaanmu'),g=PSTG[i];
+  openModal(`<div style="text-align:center">${i===1?`<div class="hatch"><span class="eg">🥚</span><span class="nw">${petEmoji(k.petType)}</span></div><div class="wow" style="font-size:26px">Telurnya menetas! 🐣</div><p style="font-weight:800;margin-top:6px">Halo, ${nm}! Terima kasih sudah merawatku ❤️</p>`
+    :`<div class="hatch"><span class="nw" style="animation-delay:.1s">${petGlyph(k.petType,i,110)}</span></div><div class="wow" style="font-size:26px">Naik level! ⬆️</div><p style="font-weight:800;margin-top:6px">${nm} sekarang jadi <b>${g.n}</b>${g.acc?' '+g.acc:''}!</p>`}
+  <div class="cheer">Terus selesaikan tugas supaya ${nm} makin besar! 💪</div></div>
+  <button class="btn btn-primary" style="margin-top:12px" data-action="news-ok">Hore! 🎉</button>`,{center:true});
+  if(animOn())setTimeout(()=>fireworks(3200),i===1?1300:200);
+}
+// cek naik level (dipanggil saat render); tahap yang sudah dirayakan disimpan per HP
+function petCheck(c,queue){
+  const k=kidPref(c.id);if(!k.petType)return;
+  const st=petStage(c),key='pmkPetLv_'+c.id;let seen;try{seen=localStorage.getItem(key);}catch{}
+  if(seen===null||seen===undefined||seen===''){try{localStorage.setItem(key,String(st.i));}catch{}return;}
+  if(st.i>+seen){try{localStorage.setItem(key,String(st.i));}catch{}(queue||pushPop)(()=>petLevelPop(c,st.i));}
+}
+// tema anak
+const badgeCount=c=>myBadges(childStats(c.id)).length;
+function applyKidTheme(c){
+  const t=c?kidPref(c.id).theme:null,th=THEMES.find(x=>x[0]===t);
+  const ok=c&&th&&th[0]!=='mint'&&badgeCount(c)>=th[3];
+  if(ok)document.documentElement.dataset.kid=th[0];else delete document.documentElement.dataset.kid;
+}
+function themeBlock(c){
+  const cur=kidPref(c.id).theme,n=badgeCount(c);
+  return `<div class="sec">🎨 Tema Halamanku</div><div class="theme-grid">${THEMES.map(([k,ic,nm,need,bg])=>{const lock=n<need;return `<button class="th-opt ${cur===k||(!THEMES.some(x=>x[0]===cur)&&k==='mint')?'selected':''} ${lock?'lock':''}" style="background:${bg}" ${lock?'':`data-action="set-kid-theme" data-v="${k}"`}><div>${lock?'🔒':ic}</div>${nm}<small>${lock?`butuh ${need} lencana (kamu ${n})`:need?`🏅 ${need} lencana`:'bawaan'}</small></button>`;}).join('')}</div>`;
+}
+function themeUnlockCheck(c){
+  const n=badgeCount(c),key='pmkThemeOpen_'+c.id;let seen;try{seen=localStorage.getItem(key);}catch{}
+  const open=THEMES.filter(t=>t[3]>0&&n>=t[3]).map(t=>t[0]);
+  if(seen==null){try{localStorage.setItem(key,JSON.stringify(open));}catch{}return;}
+  let old=[];try{old=JSON.parse(seen);}catch{}
+  const nw=THEMES.filter(t=>open.includes(t[0])&&!old.includes(t[0]));
+  if(nw.length){try{localStorage.setItem(key,JSON.stringify(open));}catch{}setTimeout(()=>toast(`🎨 Tema baru terbuka: ${nw[0][1]} ${nw[0][2]}! Pilih di tab Poin`,'success'),1800);}
+}
+
 function streakPop(c,evs){
   openModal(`<div style="text-align:center"><div class="big-fire">🔥</div><div class="wow">STREAK!</div>
     <p style="font-weight:800;margin-top:6px">Hebat, ${esc(c.name)}! Kamu konsisten banget! 🎉</p></div>
@@ -1080,6 +1214,8 @@ function showChildNews(){
   const bk='pmkBdayPop_'+c.id+todayStr();let bseen;try{bseen=localStorage.getItem(bk);}catch{}
   if(isBday(c)&&!bseen){try{localStorage.setItem(bk,'1');}catch{}popQ.push(()=>bdayPop(c));}
   unreadLetters(c).forEach(l=>{letterQ.add(l.id);popQ.push(()=>envelopePop(c,l));});
+  if(!kidPref(c.id).petType){const pk='pmkPetAsk_'+c.id;let pa;try{pa=localStorage.getItem(pk);}catch{}if(pa!==todayStr()){try{localStorage.setItem(pk,todayStr());}catch{}popQ.push(()=>petPick(c));}}
+  else petCheck(c,f=>popQ.push(f));
   const evs=ns.filter(n=>n.streak).map(n=>n.streak);
   if(evs.length)popQ.push(()=>streakPop(c,evs));
   if(ns.length)popQ.push(()=>newsPop(c,ns));
@@ -1150,12 +1286,14 @@ function childPoints(c,B){
   ${goalCard(c,true)}
   <div class="card" style="display:flex;align-items:center;gap:12px"><div style="font-size:44px" class="${st.streak?'pulse':''}">${st.streak?'🔥':'🌱'}</div><div style="flex:1">${st.streak?`<b style="font-size:17px">${st.streak} hari berturut-turut!</b><div class="sub">${state.completions.some(x=>x.childId===c.id&&x.date===todayStr()&&x.status==='approved')?'Hari ini sudah aman. Hebat!':state.completions.some(x=>x.childId===c.id&&x.date===todayStr()&&x.status==='pending')?'Tugas hari ini menunggu persetujuan ⏳':'Selesaikan 1 tugas hari ini agar apinya tetap menyala.'}</div>`:`<b style="font-size:17px">Mulai streak-mu!</b><div class="sub">Selesaikan minimal 1 tugas setiap hari.</div>`}<div class="sub">Rekor terbaik: ${st.best} hari</div></div></div>
   <div class="card"><b>Minggu ini</b> <span class="sub">(${w.label})</span><div class="stat"><div><b>${s.approved}</b>tugas selesai</div><div><b style="color:var(--ok)">+${s.earn+s.bonus}</b>poin didapat</div><div><b>${s.net>=0?'+':''}${s.net}</b>total</div></div>${daysRow(s.perDay,w)}</div>
+  ${themeBlock(c)}
   ${badgesBlock(st)}
   <div class="sec">Riwayat Poin</div>${l.length?l.map(x=>{const m=(x.delta||0)<0,d=x.createdAt?.toDate?x.createdAt.toDate().toLocaleDateString('id-ID',{day:'numeric',month:'short'}):'';return `<div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center"><div><b>${LICON[x.type]||'⭐'} ${esc(x.note||'Poin')}</b><div class="sub">${d}${x.type==='bonus'?' • bonus dari orang tua':x.type==='penalty'?' • dikurangi orang tua':''}</div>${adjLines(x)}</div><b style="font-size:18px;color:var(${m?'--err':'--ok'})">${m?'':'+'}${x.delta}</b></div>`;}).join(''):`<div class="empty"><p>Belum ada riwayat.</p></div>`}`;
 }
 
 /* ===== ORANG TUA ===== */
 function renderParent(){
+  applyKidTheme(null);
   saveSession();
   $('#parent-header').innerHTML=`<div class="hdr"><div class="hdr-av">👨‍👩‍👧</div><div class="hdr-info">${esc(state.family?.name||'Keluarga')}<div class="sub">Mode Orang Tua</div></div>${themeBtn()}<button class="ib sf" data-action="go-landing" title="Kunci">🔒</button></div>`;
   $$('#parent-nav .nav-item').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.parentTab));
@@ -1544,6 +1682,10 @@ document.body.addEventListener('click',async e=>{
       case 'complete-task':{const r=el.getBoundingClientRect();await completeTask(id,{x:r.left+r.width/2,y:r.top+r.height/2});break;}
       case 'rem-done':{const cid=el.dataset.cid,r=el.getBoundingClientRect();closeModal();popQ=[];if(state.role!=='child'||state.childId!==cid)enterChild(cid);await completeTask(id,{x:r.left+r.width/2,y:r.top});break;}
       case 'bunny':bunnyTap();break;
+      case 'pet-open':{const c=child(state.childId);if(c)petCard(c);break;}
+      case 'pet-change':{const c=child(state.childId);if(c)petPick(c,true);break;}
+      case 'pet-pat':{const r=$('#modal-content .pet-big')?.getBoundingClientRect();if(r)miniBurst(r.left+r.width/2,r.top+r.height/2,['❤️ Senang!','🥰 Makasih!','💕 Hihi geli!'][Math.random()*3|0]);try{navigator.vibrate?.(20);}catch{}break;}
+      case 'set-kid-theme':{const c=child(state.childId);if(c){await saveKid(c.id,{theme:el.dataset.v,themeAt:Date.now()});toast('🎨 Tema diganti!','success');}break;}
       case 'letter-open':case 'letter-again':{const c=child(state.childId),l=(state.family?.letters||[]).find(k=>k.id===id);if(c&&l)letterView(c,l,a==='letter-again');break;}
       case 'letter-new':letterModal();break;
       case 'letter-del':if(confirm('Hapus surat ini? Anak tidak akan bisa membacanya lagi.')){await updateDoc(doc(db,'families',state.familyId),{letters:(state.family?.letters||[]).filter(l=>l.id!==id)});toast('Surat dihapus');}break;
@@ -1633,6 +1775,16 @@ document.body.addEventListener('submit',async e=>{
       const r=reviewAdj(f);if(r.cut>0&&!r.why)throw new Error('Isi alasan pengurangan poin');
       const b=writeBatch(db),pts=addApproval(b,x,r.adj);await b.commit();closeModal();
       toast(`Disetujui! +${pts} poin${r.adj.length?` (dasar ${r.base})`:''}`,'success');
+    }
+    else if(fid==='form-pet'){
+      const c=child(state.childId);if(!c)return;
+      const had=kidPref(c.id).petType,name=(v.name||'').trim().slice(0,14);if(!name)throw new Error('Beri nama dulu ya');
+      await saveKid(c.id,{petType:v.pet||PETS[0][0],petName:name,petAt:Date.now()});
+      closeModal();
+      if(!had){const st=petStage(c);try{localStorage.setItem('pmkPetLv_'+c.id,String(st.i));}catch{}
+        toast(`🥚 ${name} siap dirawat!`,'success');
+        if(st.i>0){popQ.unshift(()=>petLevelPop(c,1));setTimeout(nextPop,300);}}  // anak lama: langsung menetas
+      else toast('Tersimpan!','success');
     }
     else if(fid==='form-letter'){
       const text=(v.text||'').trim();if(!text)throw new Error('Isi suratnya dulu');
